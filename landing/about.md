@@ -26,5 +26,5 @@ from the dashboard.
 2. **Connect a sender.** Set up a sending method in a few clicks.
 3. **Send.** Use the API or the dashboard, and track delivery in real time.
 
-Ready to start? Head to the [dashboard](https://mailer.smartek.co.mz) or reach us
-at hello@mailer.smartek.co.mz.
+Ready to start? Head to the [dashboard](https://mailer.technology) or reach us
+at hello@mailer.technology.

@@ -1,7 +1,7 @@
 # S-Mailer Blog
 
 Content for the S-Mailer blog, published at
-[blog.mailer.smartek.co.mz](https://blog.mailer.smartek.co.mz).
+[blog.mailer.technology](https://blog.mailer.technology).
 
 ## Layout
 

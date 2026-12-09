@@ -11,12 +11,12 @@ email from one simple API.
 ### Useful links
 
 <div class="link-cards">
-  <a class="link-card" href="https://mailer.smartek.co.mz">
+  <a class="link-card" href="https://mailer.technology">
     <i class="fa-solid fa-gauge-high"></i>
     <span class="link-card-title">Dashboard</span>
     <span class="link-card-desc">Manage senders, tokens, and messages</span>
   </a>
-  <a class="link-card" href="https://api.mailer.smartek.co.mz">
+  <a class="link-card" href="https://api.mailer.technology">
     <i class="fa-solid fa-code"></i>
     <span class="link-card-title">API &amp; Docs</span>
     <span class="link-card-desc">Integrate S-Mailer into your app</span>
@@ -31,9 +31,9 @@ email from one simple API.
     <span class="link-card-title">Smartek</span>
     <span class="link-card-desc">The company behind S-Mailer</span>
   </a>
-  <a class="link-card" href="mailto:hello@mailer.smartek.co.mz">
+  <a class="link-card" href="mailto:hello@mailer.technology">
     <i class="fa-solid fa-envelope"></i>
     <span class="link-card-title">Contact</span>
-    <span class="link-card-desc">hello@mailer.smartek.co.mz</span>
+    <span class="link-card-desc">hello@mailer.technology</span>
   </a>
 </div>

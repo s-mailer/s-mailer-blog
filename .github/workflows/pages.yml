@@ -6,7 +6,7 @@ name: Deploy blog to GitHub Pages
 # Actions" for this to deploy:
 #   gh api repos/s-mailer/s-mailer-blog/pages -X PUT -f build_type=workflow
 #
-# The site is still served at the root of blog.mailer.smartek.co.mz — landing/ is
+# The site is still served at the root of blog.mailer.technology — landing/ is
 # the build source, not a URL prefix, so baseurl stays empty and no post URL moves.
 
 on:

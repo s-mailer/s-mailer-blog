@@ -14,14 +14,14 @@ adding WhatsApp Web to your browser. Here's everything you need to get started.
 
 ## What you'll need
 
-- An S-Mailer account with a token balance. [Sign up here](https://mailer.smartek.co.mz).
+- An S-Mailer account with a token balance. [Sign up here](https://mailer.technology).
 - A phone with the **WhatsApp number** you want to send and receive from.
 
 ---
 
 ## Step 1 — Register a WhatsApp sender
 
-1. Log in to the [S-Mailer dashboard](https://mailer.smartek.co.mz).
+1. Log in to the [S-Mailer dashboard](https://mailer.technology).
 2. Go to **Senders → Register New Sender**.
 3. In **Provider**, choose **WhatsApp (QR-paired)**.
 4. Give it a name you'll recognise (for example, *Support line*).
@@ -47,7 +47,7 @@ Create an API key with the **Send** permission for the WhatsApp channel
 (**API Keys → New key**), then call the API:
 
 ```bash
-curl -X POST https://api.mailer.smartek.co.mz/api/v1/send \
+curl -X POST https://api.mailer.technology/api/v1/send \
   -H "X-Client-ID: <your-client-id>" \
   -H "X-Client-Secret: <your-api-key>" \
   -H "Content-Type: application/json" \

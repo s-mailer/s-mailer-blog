@@ -14,7 +14,7 @@ This guide walks you through it, step by step.
 ## What you'll need
 
 - An Android phone (Android 8.0 / API 26 or newer) with an active SIM.
-- An S-Mailer account with a token balance. [Sign up here](https://mailer.smartek.co.mz).
+- An S-Mailer account with a token balance. [Sign up here](https://mailer.technology).
 - The **S-Mailer Gateway** app — there are two, one per provider (`sms-co1` and
   `sms-co2`), and which one you install depends on the sender you created in the
   dashboard. [Pick yours below](#step-1--install-the-right-app).
@@ -105,7 +105,7 @@ sends.
 
 ## Step 3 — Register the sender in the dashboard
 
-1. Log in to the [S-Mailer dashboard](https://mailer.smartek.co.mz).
+1. Log in to the [S-Mailer dashboard](https://mailer.technology).
 2. Go to **Senders → Register sender**.
 3. Choose a gateway — **sms-co1** or **sms-co2** (see
    [Which gateway?](#which-gateway) above).
@@ -133,7 +133,7 @@ Create an API key (**API Keys → New key**, with the **Send** permission for th
 SMS channel), then call the API:
 
 ```bash
-curl -X POST https://api.mailer.smartek.co.mz/api/v1/send \
+curl -X POST https://api.mailer.technology/api/v1/send \
   -H "X-Client-ID: <your-client-id>" \
   -H "X-Client-Secret: <your-api-key>" \
   -H "Content-Type: application/json" \

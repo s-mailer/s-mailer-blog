@@ -228,7 +228,7 @@ the handset and was opened.
 Set the default **Status Webhook URL** in the same place — **Dashboard →
 Webhooks**, in its own field next to the inbound webhook. You can also override it
 for a single message by passing `webhook_url` on the
-[send request](https://api.mailer.smartek.co.mz). Set neither and no status webhook
+[send request](https://api.mailer.technology). Set neither and no status webhook
 fires.
 
 The payload is its own shape — a status change, not a message:
@@ -491,5 +491,5 @@ To get started:
 4. Add triggers once you need to split traffic across applications or tenants.
 
 Then close the loop: reply to inbound messages with the
-[send API](https://api.mailer.smartek.co.mz) and you have a full two-way
+[send API](https://api.mailer.technology) and you have a full two-way
 conversation running on a phone number.
