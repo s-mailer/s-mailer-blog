@@ -15,8 +15,8 @@ This guide walks you through it, step by step.
 
 - An Android phone (Android 8.0 / API 26 or newer) with an active SIM.
 - An S-Mailer account with a token balance. [Sign up here](https://mailer.technology).
-- The **S-Mailer Gateway** app — there are two, **S-Mailer Gateway 1** (`sms-co1`) and
-  **S-Mailer Gateway 2** (`sms-co2`), and which one you install depends on the sender you created in the
+- One of the two gateway apps — **S-Mailer Gateway 1** (`sms-co1`) or
+  **S-Mailer Gateway 2** (`sms-co2`) — and which one you install depends on the sender you created in the
   dashboard. [Pick yours below](#step-1--install-the-right-app).
 
 ---
