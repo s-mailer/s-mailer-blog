@@ -15,8 +15,8 @@ This guide walks you through it, step by step.
 
 - An Android phone (Android 8.0 / API 26 or newer) with an active SIM.
 - An S-Mailer account with a token balance. [Sign up here](https://mailer.technology).
-- The **S-Mailer Gateway** app — there are two, one per provider (`sms-co1` and
-  `sms-co2`), and which one you install depends on the sender you created in the
+- The **S-Mailer Gateway** app — there are two, **S-Mailer Gateway 1** (`sms-co1`) and
+  **S-Mailer Gateway 2** (`sms-co2`), and which one you install depends on the sender you created in the
   dashboard. [Pick yours below](#step-1--install-the-right-app).
 
 ---
@@ -29,12 +29,13 @@ page then shows that choice as a **provider**: `sms-co1` or `sms-co2`. Each app
 speaks one of the two, and pairing simply never completes in the wrong one.
 
 **Open your sender in the dashboard, read the provider, and download the file with
-the same name.**
+the same name.** All downloads, install steps and the signing fingerprint are also on
+[mailer.technology/download](https://mailer.technology/download).
 
 | Your sender says | Download | On your phone |
 |---|---|---|
-| `sms-co1` | [⬇️ s-mailer-sms-co1.apk](https://github.com/s-mailer/s-mailer-blog/releases/latest/download/s-mailer-sms-co1.apk) | 🔵 **S-Mailer Gateway**, blue logo |
-| `sms-co2` | [⬇️ s-mailer-sms-co2.apk](https://github.com/s-mailer/s-mailer-blog/releases/latest/download/s-mailer-sms-co2.apk) | 🟡 **S-Mailer Gateway 2**, gold logo |
+| `sms-co1` | [⬇️ s-mailer-sms-co1.apk](https://mailer.technology/download/sms-co1) | 🔵 **S-Mailer Gateway 1**, blue logo |
+| `sms-co2` | [⬇️ s-mailer-sms-co2.apk](https://mailer.technology/download/sms-co2) | 🟡 **S-Mailer Gateway 2**, gold logo |
 
 `sms-co2` is the one to prefer for a new sender: it keeps working when the phone
 drops off the network for a while and reconnects, where `sms-co1` needs the app to
@@ -162,8 +163,8 @@ preferred SIM. As of **app 0.1.3** you can pick the sending SIM yourself:
 
 Every message this gateway sends from then on goes out on the SIM you picked —
 handy when one line has a better SMS bundle or a specific sender identity. Grab
-the latest APK ([sms-co1](https://github.com/s-mailer/s-mailer-blog/releases/latest/download/s-mailer-sms-co1.apk) ·
-[sms-co2](https://github.com/s-mailer/s-mailer-blog/releases/latest/download/s-mailer-sms-co2.apk))
+the latest APK ([Gateway 1](https://mailer.technology/download/sms-co1) ·
+[Gateway 2](https://mailer.technology/download/sms-co2))
 to get the picker.
 
 ## From `sent` to `delivered`: delivery reports
