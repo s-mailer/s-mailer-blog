@@ -9,11 +9,12 @@ name: Publish APKs
 # this workflow turns that branch into a release with its own GITHUB_TOKEN, then
 # deletes the branch.
 #
-# Inbox layout (one orphan commit):
-#   release.env               KIND=gateways|messages, VERSION=..., CODE=...
-#   s-mailer-sms-co1.apk      (KIND=gateways)  S-Mailer Gateway 1
-#   s-mailer-sms-co2.apk      (KIND=gateways)  S-Mailer Gateway 2
-#   s-mailer-messages.apk     (KIND=messages)  S-Mailer Messages
+# The inbox branch is one commit on top of main (a push runs the workflow file
+# of the pushed commit, so the branch must contain this file), adding inbox/:
+#   inbox/release.env               KIND=gateways|messages, VERSION=..., CODE=...
+#   inbox/s-mailer-sms-co1.apk      (KIND=gateways)  S-Mailer Gateway 1
+#   inbox/s-mailer-sms-co2.apk      (KIND=gateways)  S-Mailer Gateway 2
+#   inbox/s-mailer-messages.apk     (KIND=messages)  S-Mailer Messages
 #
 # gateways → a new release app-<VERSION>, carrying forward the current
 #            s-mailer-messages.apk (the gateways send and receive SMS through
@@ -41,6 +42,7 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Publish
+        working-directory: inbox
         run: |
           set -eu
           KIND=$(sed -n 's/^KIND=//p' release.env)
