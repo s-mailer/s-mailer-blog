@@ -1,0 +1,85 @@
+name: Publish APKs
+
+# Publishes the S-Mailer Android APKs as releases of this public repo, where
+# mailer.technology/download (and the guides) link to them.
+#
+# The app repos are private and never hold a token for this repo. Their CI
+# pushes the built APKs to a throwaway branch `apk-inbox/<app>-<run id>` with a
+# deploy key (BLOG_DEPLOY_KEY: write access to this repo only, no expiry), and
+# this workflow turns that branch into a release with its own GITHUB_TOKEN, then
+# deletes the branch.
+#
+# Inbox layout (one orphan commit):
+#   release.env               KIND=gateways|messages, VERSION=..., CODE=...
+#   s-mailer-sms-co1.apk      (KIND=gateways)  S-Mailer Gateway 1
+#   s-mailer-sms-co2.apk      (KIND=gateways)  S-Mailer Gateway 2
+#   s-mailer-messages.apk     (KIND=messages)  S-Mailer Messages
+#
+# gateways → a new release app-<VERSION>, carrying forward the current
+#            s-mailer-messages.apk (the gateways send and receive SMS through
+#            it, ADR-012 step 4, so no release may ship without it).
+# messages → s-mailer-messages.apk replaced on the latest release.
+
+on:
+  push:
+    branches: ['apk-inbox/**']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-apk
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Publish
+        run: |
+          set -eu
+          KIND=$(sed -n 's/^KIND=//p' release.env)
+          VERSION=$(sed -n 's/^VERSION=//p' release.env)
+          CODE=$(sed -n 's/^CODE=//p' release.env)
+
+          case "$KIND" in
+            gateways)
+              test -s s-mailer-sms-co1.apk
+              test -s s-mailer-sms-co2.apk
+              gh release download --repo "$REPO" --pattern s-mailer-messages.apk --clobber
+              test -s s-mailer-messages.apk
+
+              TAG="app-${VERSION}"
+              NOTES=$(printf '%s\n\n%s\n\n%s\n%s\n%s\n\n%s\n' \
+                "S-Mailer app ${VERSION} (build ${CODE})." \
+                "Install S-Mailer Messages first and set it as the default SMS app: the gateways send and receive SMS through it. Then download the gateway that matches your sender's provider, shown on the dashboard next to the sender. Both gateways can be installed on one phone — one sender each." \
+                "• s-mailer-messages.apk — S-Mailer Messages, required on every gateway phone" \
+                "• s-mailer-sms-co1.apk — provider sms-co1, S-Mailer Gateway 1, blue logo" \
+                "• s-mailer-sms-co2.apk — provider sms-co2, S-Mailer Gateway 2, gold logo" \
+                "Updates install over the previous build. Builds older than this release (app ids mz.co.smartek.smailer.*) must be uninstalled first.")
+              FILES="s-mailer-messages.apk s-mailer-sms-co1.apk s-mailer-sms-co2.apk"
+
+              gh release create "$TAG" $FILES --repo "$REPO" \
+                --title "S-Mailer app ${VERSION}" --notes "$NOTES" --target main \
+              || gh release upload "$TAG" $FILES --repo "$REPO" --clobber
+              ;;
+            messages)
+              test -s s-mailer-messages.apk
+              TAG=$(gh release view --repo "$REPO" --json tagName -q .tagName)
+              gh release upload "$TAG" s-mailer-messages.apk --repo "$REPO" --clobber
+              echo "S-Mailer Messages ${VERSION} attached to ${TAG}"
+              ;;
+            *)
+              echo "::error::unknown KIND '$KIND' in release.env"
+              exit 1
+              ;;
+          esac
+
+      - name: Delete the inbox branch
+        if: always()
+        run: git push origin --delete "${GITHUB_REF_NAME}"
