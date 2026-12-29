@@ -27,4 +27,4 @@ from the dashboard.
 3. **Send.** Use the API or the dashboard, and track delivery in real time.
 
 Ready to start? Head to the [dashboard](https://mailer.technology) or reach us
-at hello@mailer.technology.
+at mailer@smartek.co.mz.

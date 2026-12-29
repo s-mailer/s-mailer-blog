@@ -31,9 +31,9 @@ email from one simple API.
     <span class="link-card-title">Smartek</span>
     <span class="link-card-desc">The company behind S-Mailer</span>
   </a>
-  <a class="link-card" href="mailto:hello@mailer.technology">
+  <a class="link-card" href="mailto:mailer@smartek.co.mz">
     <i class="fa-solid fa-envelope"></i>
     <span class="link-card-title">Contact</span>
-    <span class="link-card-desc">hello@mailer.technology</span>
+    <span class="link-card-desc">mailer@smartek.co.mz</span>
   </a>
 </div>
